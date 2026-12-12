@@ -1,6 +1,7 @@
 # Projekt: datapack z dodatkowymi osiagnieciami
 
 ## Fakty o projekcie
+- Repozytorium: https://github.com/radekowsianko-boop/mc-advancements
 - Minecraft Java **26.3**, data pack format **121.0**
 - `pack.mcmeta` uzywa `min_format: [121, 0]` i `max_format: [121, 0]`
   (NIE uzywaj `pack_format` ani `supported_formats` — od formatu 82 sa niedozwolone)
