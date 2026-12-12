@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/bujna_jaskinia",
+  "display": {
+    "icon": {
+      "id": "minecraft:spore_blossom"
+    },
+    "title": "Kwiat zarodnikow",
+    "description": "Zdobadz spore blossom",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:spore_blossom"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

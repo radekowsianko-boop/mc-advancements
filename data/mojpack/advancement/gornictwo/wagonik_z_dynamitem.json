@@ -1,0 +1,29 @@
+{
+  "parent": "mojpack:gornictwo/zapal_lont",
+  "display": {
+    "icon": {
+      "id": "minecraft:tnt_minecart"
+    },
+    "title": "Wagonik z dynamitem",
+    "description": "Zrob wagonik z TNT",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "minecraft:tnt_minecart"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

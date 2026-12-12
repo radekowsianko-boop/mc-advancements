@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/garnek_z_historia",
+  "display": {
+    "icon": {
+      "id": "minecraft:miner_pottery_sherd"
+    },
+    "title": "Skorupa gornika",
+    "description": "Odnajdz skorupe garnka z gornikiem",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:miner_pottery_sherd"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

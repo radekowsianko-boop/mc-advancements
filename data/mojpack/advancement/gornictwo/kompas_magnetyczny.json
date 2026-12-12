@@ -1,0 +1,29 @@
+{
+  "parent": "mojpack:gornictwo/piec_hutniczy",
+  "display": {
+    "icon": {
+      "id": "minecraft:lodestone"
+    },
+    "title": "Magnes z nieba",
+    "description": "Zrob magnetyt (lodestone)",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "minecraft:lodestone"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

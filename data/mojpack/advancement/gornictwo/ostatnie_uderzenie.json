@@ -1,0 +1,42 @@
+{
+  "parent": "mojpack:gornictwo/miedziany_kilof",
+  "display": {
+    "icon": {
+      "id": "minecraft:barrier"
+    },
+    "title": "Do ostatniego uderzenia",
+    "description": "Zuzyj kilof do ostatnich 2 punktow wytrzymalosci",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:item_durability_changed",
+      "conditions": {
+        "item": {
+          "items": [
+            "minecraft:wooden_pickaxe",
+            "minecraft:stone_pickaxe",
+            "minecraft:copper_pickaxe",
+            "minecraft:golden_pickaxe",
+            "minecraft:iron_pickaxe",
+            "minecraft:diamond_pickaxe",
+            "minecraft:netherite_pickaxe"
+          ]
+        },
+        "durability": {
+          "max": 2
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

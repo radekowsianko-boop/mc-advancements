@@ -1,0 +1,54 @@
+{
+  "parent": "mojpack:gornictwo/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:tnt"
+    },
+    "title": "Bum pod ziemia",
+    "description": "Oberwij wybuchem pod ziemia",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "type": {
+            "tags": [
+              {
+                "expected": true,
+                "id": "#minecraft:is_explosion"
+              }
+            ]
+          },
+          "taken": {
+            "min": 6
+          }
+        },
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "position": {
+                "y": {
+                  "max": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

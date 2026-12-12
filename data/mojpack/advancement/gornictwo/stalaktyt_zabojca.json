@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/kapie_ci",
+  "display": {
+    "icon": {
+      "id": "minecraft:dripstone_block"
+    },
+    "title": "Stalaktyt spadl",
+    "description": "Zgin od spadajacego bloku",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:entity_killed_player",
+      "conditions": {
+        "killing_blow": {
+          "direct_entity": {
+            "minecraft:entity_type": "minecraft:falling_block"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

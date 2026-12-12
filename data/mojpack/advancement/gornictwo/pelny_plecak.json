@@ -1,0 +1,46 @@
+{
+  "parent": "mojpack:gornictwo/poziom_zero",
+  "display": {
+    "icon": {
+      "id": "minecraft:bundle"
+    },
+    "title": "Nie mam miejsca",
+    "description": "Zapelnij caly ekwipunek pod ziemia",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "slots": {
+          "empty": {
+            "max": 0
+          }
+        },
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "position": {
+                "y": {
+                  "max": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:raw_copper"
+    },
+    "title": "Pierwsza miedz",
+    "description": "Zdobadz surowa miedz",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:raw_copper"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

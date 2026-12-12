@@ -36,3 +36,10 @@
 3. `/datapack list`
 4. Reczne nadanie: `/advancement grant @s only mojpack:kolekcjoner`
 5. Reset: `/advancement revoke @s only mojpack:kolekcjoner`
+
+## Generator (dodane w partii 1)
+- Pliki w `data/mojpack/advancement/` sa GENEROWANE przez `node tools/generate.mjs` - nie edytuj ich recznie.
+- Dane osiagniec: `tools/cats/<kategoria>.mjs` (buildery z `tools/lib.mjs`).
+- Po kazdej partii: `node tools/generate.mjs` (uruchamia tez walidacje), potem commit + push.
+- Czyste trigger+cel z vanilla (np. inventory_changed diamond, zabicie moba z kill_all_mobs, sam biom z adventuring_time) sa zabronione - dodaj dodatkowy warunek.
+- Plan: 15 kategorii, ~1200 osiagniec; ramki ok. 70% task / 20% goal / 10% challenge.

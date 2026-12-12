@@ -1,0 +1,46 @@
+{
+  "parent": "mojpack:gornictwo/przy_dnie",
+  "display": {
+    "icon": {
+      "id": "minecraft:ladder"
+    },
+    "title": "Gleboki szyb",
+    "description": "Spadnij z wysokosci co najmniej 20 blokow w glebinach",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:fall_from_height",
+      "conditions": {
+        "distance": {
+          "y": {
+            "min": 20
+          }
+        },
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "position": {
+                "y": {
+                  "max": -30
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

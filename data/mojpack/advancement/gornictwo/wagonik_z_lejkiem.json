@@ -1,0 +1,29 @@
+{
+  "parent": "mojpack:gornictwo/wagonik_z_dynamitem",
+  "display": {
+    "icon": {
+      "id": "minecraft:hopper_minecart"
+    },
+    "title": "Wagonik ze zbieraczem",
+    "description": "Zrob wagonik z lejkiem",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "minecraft:hopper_minecart"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

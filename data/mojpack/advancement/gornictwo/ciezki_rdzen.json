@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/zlowrogi_klucz",
+  "display": {
+    "icon": {
+      "id": "minecraft:heavy_core"
+    },
+    "title": "Ciezki rdzen",
+    "description": "Zdobadz ciezki rdzen (heavy core)",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:heavy_core"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

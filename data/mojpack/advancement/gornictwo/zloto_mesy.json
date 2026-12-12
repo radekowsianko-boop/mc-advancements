@@ -1,0 +1,46 @@
+{
+  "parent": "mojpack:gornictwo/czarne_zloto",
+  "display": {
+    "icon": {
+      "id": "minecraft:raw_gold"
+    },
+    "title": "Zloto Mesy",
+    "description": "Zdobadz surowe zloto, stojac w biomie badlands",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:raw_gold"
+          }
+        ],
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": [
+                "minecraft:badlands",
+                "minecraft:eroded_badlands",
+                "minecraft:wooded_badlands"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

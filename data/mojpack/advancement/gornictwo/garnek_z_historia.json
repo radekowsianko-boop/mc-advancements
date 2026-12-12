@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/szczotkarz",
+  "display": {
+    "icon": {
+      "id": "minecraft:decorated_pot"
+    },
+    "title": "Garnek z historia",
+    "description": "Zdobadz dekorowany garnek",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:decorated_pot"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

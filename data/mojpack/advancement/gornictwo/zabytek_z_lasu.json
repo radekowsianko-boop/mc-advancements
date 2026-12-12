@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/szczotkarz",
+  "display": {
+    "icon": {
+      "id": "minecraft:disc_fragment_5"
+    },
+    "title": "Kawalek plyty 5",
+    "description": "Zdobadz fragment plyty muzycznej 5",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:disc_fragment_5"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "mojpack:gornictwo/epoka_drewna",
+  "display": {
+    "icon": {
+      "id": "minecraft:stonecutter"
+    },
+    "title": "Kamieniarz",
+    "description": "Zrob przecinarke do kamienia",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "minecraft:stonecutter"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

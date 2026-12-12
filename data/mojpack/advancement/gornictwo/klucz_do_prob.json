@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/loch_z_potworami",
+  "display": {
+    "icon": {
+      "id": "minecraft:trial_key"
+    },
+    "title": "Klucz do prob",
+    "description": "Zdobadz klucz do prob",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:trial_key"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

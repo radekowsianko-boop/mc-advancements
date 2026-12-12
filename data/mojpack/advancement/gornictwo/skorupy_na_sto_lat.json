@@ -1,0 +1,42 @@
+{
+  "parent": "mojpack:gornictwo/skorupa_gornika",
+  "display": {
+    "icon": {
+      "id": "minecraft:prize_pottery_sherd"
+    },
+    "title": "Skorupy rzadkosci",
+    "description": "Miej naraz skorupy: czaszki, lukow, plomieni i nagrody",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:skull_pottery_sherd"
+          },
+          {
+            "items": "minecraft:archer_pottery_sherd"
+          },
+          {
+            "items": "minecraft:burn_pottery_sherd"
+          },
+          {
+            "items": "minecraft:prize_pottery_sherd"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

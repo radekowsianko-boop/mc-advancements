@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/miedz_na_start",
+  "display": {
+    "icon": {
+      "id": "minecraft:raw_copper_block"
+    },
+    "title": "Miedziany zapas",
+    "description": "Zloz surowa miedz w caly blok",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:raw_copper_block"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

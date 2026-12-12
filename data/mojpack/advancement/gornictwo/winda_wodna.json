@@ -1,0 +1,32 @@
+{
+  "parent": "mojpack:gornictwo/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:water_bucket"
+    },
+    "title": "Winda wodna",
+    "description": "Wejdz do kolumny babelkow unoszacej w gore",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:enter_block",
+      "conditions": {
+        "blocks": "minecraft:bubble_column",
+        "state": {
+          "drag": "false"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

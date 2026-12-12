@@ -1,0 +1,40 @@
+{
+  "parent": "mojpack:gornictwo/kopalnia_odkryta",
+  "display": {
+    "icon": {
+      "id": "minecraft:minecart"
+    },
+    "title": "Kolejka kopalniana",
+    "description": "Jedz wagonikiem w opuszczonej kopalni",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "minecraft:mineshaft"
+            },
+            "minecraft:vehicle": {
+              "minecraft:entity_type": "minecraft:minecart"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

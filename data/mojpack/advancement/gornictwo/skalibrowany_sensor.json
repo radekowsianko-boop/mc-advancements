@@ -1,0 +1,29 @@
+{
+  "parent": "mojpack:gornictwo/fioletowy_blok",
+  "display": {
+    "icon": {
+      "id": "minecraft:calibrated_sculk_sensor"
+    },
+    "title": "Skalibrowany sensor",
+    "description": "Zrob skalibrowany sensor sculk",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "minecraft:calibrated_sculk_sensor"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

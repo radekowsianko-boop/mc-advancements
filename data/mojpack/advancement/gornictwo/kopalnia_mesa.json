@@ -1,0 +1,37 @@
+{
+  "parent": "mojpack:gornictwo/kopalnia_odkryta",
+  "display": {
+    "icon": {
+      "id": "minecraft:terracotta"
+    },
+    "title": "Kopalnia w kolorach",
+    "description": "Wejdz do kopalni w badlands",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "minecraft:mineshaft_mesa"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

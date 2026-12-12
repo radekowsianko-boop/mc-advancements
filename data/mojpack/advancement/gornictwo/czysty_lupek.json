@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/czysty_kamien",
+  "display": {
+    "icon": {
+      "id": "minecraft:deepslate"
+    },
+    "title": "Czysty lupek",
+    "description": "Wykop deepslate z jedwabnym dotykiem",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:deepslate"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

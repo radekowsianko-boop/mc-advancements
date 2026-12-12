@@ -1,0 +1,106 @@
+{
+  "parent": "mojpack:gornictwo/kolejka_kopalniana",
+  "display": {
+    "icon": {
+      "id": "minecraft:powered_rail"
+    },
+    "title": "Naprawa torow",
+    "description": "Poloz szyny w opuszczonej kopalni",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c1": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:match_block",
+              "blocks": "minecraft:rail"
+            },
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "structures": "minecraft:mineshaft"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "c2": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:match_block",
+              "blocks": "minecraft:powered_rail"
+            },
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "structures": "minecraft:mineshaft"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "c3": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:match_block",
+              "blocks": "minecraft:detector_rail"
+            },
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "structures": "minecraft:mineshaft"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "c4": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:match_block",
+              "blocks": "minecraft:activator_rail"
+            },
+            {
+              "type": "minecraft:location_check",
+              "predicate": {
+                "structures": "minecraft:mineshaft"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "parent": "mojpack:gornictwo/przy_dnie",
+  "display": {
+    "icon": {
+      "id": "minecraft:coal_block"
+    },
+    "title": "Nic nie widac",
+    "description": "Stan w kompletnej ciemnosci pod ziemia",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "dimension": "minecraft:overworld",
+              "position": {
+                "y": {
+                  "max": -10
+                }
+              },
+              "light": {
+                "light": {
+                  "min": 0,
+                  "max": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

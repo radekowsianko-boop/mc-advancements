@@ -1,28 +1,33 @@
 {
-  "parent": "mojpack:root",
+  "parent": "mojpack:gornictwo/bujna_jaskinia",
   "display": {
     "icon": {
-      "id": "minecraft:diamond"
+      "id": "minecraft:hanging_roots"
     },
-    "title": "Kolekcjoner",
-    "description": "Zdobadz swoj pierwszy diament",
+    "title": "Korzenie jaskini",
+    "description": "Zdobadz wiszace korzenie",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": true
   },
   "criteria": {
-    "get_diamond": {
+    "c": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "items": "minecraft:diamond"
+            "items": "minecraft:hanging_roots"
           }
         ]
       }
     }
   },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
   "rewards": {
-    "experience": 10
+    "experience": 5
   }
 }

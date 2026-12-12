@@ -1,0 +1,39 @@
+{
+  "parent": "mojpack:gornictwo/trojca_skalna",
+  "display": {
+    "icon": {
+      "id": "minecraft:calcite"
+    },
+    "title": "Podziemny miks",
+    "description": "Miej naraz tuf, kalcyt i blok dripstone",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:tuff"
+          },
+          {
+            "items": "minecraft:calcite"
+          },
+          {
+            "items": "minecraft:dripstone_block"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

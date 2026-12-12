@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/siarkowy_pyl",
+  "display": {
+    "icon": {
+      "id": "minecraft:cinnabar"
+    },
+    "title": "Czerwona skala",
+    "description": "Zdobadz cynober",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:cinnabar"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

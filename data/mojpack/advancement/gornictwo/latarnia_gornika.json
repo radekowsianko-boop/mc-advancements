@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/nic_nie_widac",
+  "display": {
+    "icon": {
+      "id": "minecraft:copper_lantern"
+    },
+    "title": "Latarnia gornika",
+    "description": "Zrob miedziana latarnie",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:copper_lantern"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

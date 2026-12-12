@@ -1,0 +1,45 @@
+{
+  "parent": "mojpack:gornictwo/nic_nie_widac",
+  "display": {
+    "icon": {
+      "id": "minecraft:torch"
+    },
+    "title": "Pochodnia na dnie",
+    "description": "Postaw pochodnie na wysokosci Y -50 lub nizej",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "minecraft:torch"
+        },
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "position": {
+                "y": {
+                  "max": -50
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

@@ -1,92 +1,78 @@
-# MC Advancements — dodatkowe osiągnięcia do Minecrafta
+# MC Advancements - More Advancements dla Minecrafta 26.3
 
-Datapack dodający własne osiągnięcia (advancements) poza vanilla.
+Datapack z duza liczba NOWYCH osiagniec (advancements), ktorych nie ma w vanilla.
 
 - **Repozytorium:** https://github.com/radekowsianko-boop/mc-advancements
-- **Minecraft:** Java Edition **26.3**
-- **Data pack format:** **121.0**
+- **Minecraft:** Java Edition **26.3**, data pack format **121.0**
 - **Namespace:** `mojpack`
-- **Typ:** datapack (zero Javy — tylko JSON i `.mcfunction`)
+- **Typ:** datapack (tylko JSON, zero Javy)
+- **Cel:** ~1200 osiagniec w 15 zakladkach (patrz plan nizej)
 
-## Aktualny stan projektu
+## Stan projektu
 
-Działa podstawa: jedna zakładka "Moje Osiagniecia" z drzewkiem 3 osiągnięć.
+Pliki osiagniec w `data/mojpack/advancement/<kategoria>/` sa **generowane** - nie edytuj ich recznie.
+Zrodlem prawdy sa pliki `tools/cats/<kategoria>.mjs`. Pelna lista ID: **ADVANCEMENTS.md**.
+
+| # | Kategoria | Zakladka | Plan | Gotowe |
+|---|---|---|---|---|
+| 1 | `gornictwo` | Pod Ziemia | 85 | 92 |
+| 2 | `walka` | Rzeznia | 100 | - |
+| 3 | `przetrwanie` | Ledwo Zyje | 85 | - |
+| 4 | `kuchnia` | Kuchnia i Pola | 90 | - |
+| 5 | `zwierzaki` | Zoo | 80 | - |
+| 6 | `eksploracja` | Wedrowiec | 90 | - |
+| 7 | `nether` | Pieklo | 80 | - |
+| 8 | `end` | Koniec i Kosmos | 55 | - |
+| 9 | `budowanie` | Budowniczy | 90 | - |
+| 10 | `redstone` | Mechanizmy | 70 | - |
+| 11 | `magia` | Magia i Mikstury | 85 | - |
+| 12 | `wioska` | Wioska i Handel | 60 | - |
+| 13 | `ocean` | Glebiny | 70 | - |
+| 14 | `ekwipunek` | Ekwipunek | 60 | - |
+| 15 | `absurdy` | Absurdy i Sekrety | 100 | - |
+
+## Narzedzia (Node.js)
 
 ```
-data/mojpack/advancement/
-├── root.json                 zakładka (nether star), trigger: tick
-├── kolekcjoner.json          zdobądź diament            +10 XP
-├── smakosz.json              zjedz złote jabłko          +25 XP
-└── pogromca_smokow.json      zabij Smoka Endu           +100 XP
+node tools/generate.mjs     generuje JSON-y + ADVANCEMENTS.md, na koncu uruchamia walidacje
+node tools/validate.mjs     sama walidacja plikow w data/
+node tools/snapshot.mjs <dir>   odswieza tools/data/*.json z raportow generatora danych gry
 ```
 
-Drzewko: `root -> kolekcjoner -> smakosz -> pogromca_smokow`.
+- `tools/lib.mjs` - buildery triggerow i predykatow (kazde ID sprawdzane z rejestrami gry).
+- `tools/cats/*.mjs` - dane osiagniec. Wiersz:
+  `[id, tytul, opis, ikona, rodzic|null, ramka('t'|'g'|'c'), trigger, {xp, hidden}?]`
+- `tools/data/registries.json` - zrzut rejestrow gry 26.3 (itemy, bloki, moby, biomy, struktury, receptury, loot tables, wlasciwosci blokow).
+- `tools/data/vanilla-criteria.json` - kryteria wszystkich 126 vanillowych osiagniec (do wykrywania duplikatow trigger+cel).
+- `docs/vanilla-advancements.txt` - ID wszystkich vanillowych osiagniec (z jara 26.3), `docs/vanilla-triggers.txt` - ich triggery.
 
-Pozostałe pliki:
-
-```
-pack.mcmeta      min_format / max_format = [121, 0]
-AGENTS.md        zasady projektu i format 26.3 (czyta je AI)
-README.md        ten plik — opis stanu projektu
-```
-
-## Cel docelowy
-
-Duży pack w stylu "More Advancements": **~1200 nowych osiągnięć**, których nie ma
-w vanilla, podzielonych na 12–15 zakładek/kategorii. Generowane partiami po ~100
-przez `tools/generate.mjs` i walidowane po każdej partii.
-Szczegóły i zasady pracy: **AGENTS.md**.
+Walidacja sprawdza m.in.: JSON.parse, unikalnosc ID, kolizje z vanilla (ID oraz identyczne kryteria),
+poprawnosc rodzicow, istnienie itemow/blokow/mobow/biomow/struktur w rejestrach, ASCII w tytulach,
+format `pack.mcmeta`.
 
 ## Instalacja
 
-1. Skopiuj cały folder do:
-   `%APPDATA%\.minecraft\saves\<nazwa_swiata>\datapacks\`
-2. Wejdź do świata i wpisz `/reload`
-3. Sprawdź: `/datapack list`
+1. Skopiuj caly folder do `%APPDATA%\.minecraft\saves\<swiat>\datapacks\`
+2. W swiecie wpisz `/reload`, potem `/datapack list`
+3. Ekran osiagniec: klawisz **L**
 
 ## Testowanie
 
 ```
-/advancement grant @s only mojpack:kolekcjoner     nadaj
-/advancement revoke @s only mojpack:kolekcjoner    cofnij
+/advancement grant @s only mojpack:gornictwo/miedz_na_start
+/advancement revoke @s only mojpack:gornictwo/miedz_na_start
+/advancement grant @s through mojpack:gornictwo/root
 ```
 
-Ekran osiągnięć: klawisz **L**. Zmiany w plikach działają po `/reload`.
+## Format 26.3 - najwazniejsze
 
-## Format 26.3 — najważniejsze
+- `pack.mcmeta`: `min_format` / `max_format` = `[121, 0]`, bez `pack_format` i `supported_formats`.
+- Foldery w liczbie pojedynczej: `advancement/`, `function/`, `recipe/`.
+- Ikona `{"id": "minecraft:..."}`, predykat przedmiotu `{"items": "minecraft:..."}`.
+- Predykaty encji: `{"type": "minecraft:entity_properties", "entity": "this", "predicate": {"minecraft:entity_type": "..."}}`.
+- Tlo zakladki: `"background": "minecraft:block/deepslate"` (sciezka tekstury bez `textures/` i `.png`).
 
-- `pack.mcmeta` używa `min_format` / `max_format` = `[121, 0]`.
-  **Nie** dodawaj `pack_format` ani `supported_formats` (od formatu 82 są niedozwolone).
-- Foldery w liczbie pojedynczej: `advancement/`, `function/`, `recipe/`, `tags/function/`.
-- Ikona: `{"id": "minecraft:diamond"}`.
-- Predykat przedmiotu: `{"items": "minecraft:diamond"}`.
-- `player_killed_entity` — nowy format predykatu (od 26.2 nieznane pola są odrzucane):
+## Zasady
 
-```json
-"entity": {
-  "type": "minecraft:entity_properties",
-  "entity": "this",
-  "predicate": { "minecraft:entity_type": "minecraft:ender_dragon" }
-}
-```
-
-Pełna lista zasad i triggerów: **AGENTS.md**.
-
-## Praca z git
-
-Repo lokalne jest podpięte do GitHuba. Po każdej działającej zmianie:
-
-```powershell
-git add -A
-git commit -m "opis zmiany"
-git push
-```
-
-## Zasady dla AI
-
-1. Przeczytaj `AGENTS.md` przed zmianami.
-2. Nie zmieniaj wersji ani formatu bez pytania.
-3. Każdy JSON musi być poprawny (bez przecinków na końcu, proste cudzysłowy).
-4. Tytuły i opisy po polsku bez ogonków (pliki bez BOM).
-5. Nowe osiągnięcia podpinaj przez `"parent": "mojpack:<kategoria>/<id>"`.
-6. Po każdej partii: walidacja JSON, sprawdzenie unikalności ID, commit + push.
+Szczegoly w **AGENTS.md**. Skrot: tytuly i opisy po polsku bez ogonkow, pliki bez BOM,
+po kazdej partii walidacja + commit + push.

@@ -1,0 +1,38 @@
+{
+  "parent": "mojpack:gornictwo/kopalnia_odkryta",
+  "display": {
+    "icon": {
+      "id": "minecraft:cobweb"
+    },
+    "title": "Pajeczyna w kopalni",
+    "description": "Wpadnij w pajeczyne w kopalni",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:enter_block",
+      "conditions": {
+        "blocks": "minecraft:cobweb",
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "minecraft:mineshaft"
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

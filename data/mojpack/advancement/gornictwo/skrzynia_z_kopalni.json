@@ -1,0 +1,29 @@
+{
+  "parent": "mojpack:gornictwo/kopalnia_odkryta",
+  "display": {
+    "icon": {
+      "id": "minecraft:chest_minecart"
+    },
+    "title": "Skrzynia z kopalni",
+    "description": "Otworz skrzynie w opuszczonej kopalni",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:player_generates_container_loot",
+      "conditions": {
+        "loot_tables": "minecraft:chests/abandoned_mineshaft"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

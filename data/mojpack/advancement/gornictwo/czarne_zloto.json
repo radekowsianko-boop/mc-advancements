@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/miedz_na_start",
+  "display": {
+    "icon": {
+      "id": "minecraft:coal"
+    },
+    "title": "Czarne zloto",
+    "description": "Zdobadz wegiel",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:coal"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

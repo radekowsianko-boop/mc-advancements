@@ -1,0 +1,39 @@
+{
+  "parent": "mojpack:gornictwo/czysty_kamien",
+  "display": {
+    "icon": {
+      "id": "minecraft:diorite"
+    },
+    "title": "Trojca skalna",
+    "description": "Miej naraz granit, diorytu i andezyt",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:granite"
+          },
+          {
+            "items": "minecraft:diorite"
+          },
+          {
+            "items": "minecraft:andesite"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "parent": "mojpack:gornictwo/lazurowy_blask",
+  "display": {
+    "icon": {
+      "id": "minecraft:coal_block"
+    },
+    "title": "Kompresja",
+    "description": "Zloz wegiel, czerwony pyl i lazuryt w bloki",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:coal_block"
+          }
+        ]
+      }
+    },
+    "c2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:redstone_block"
+          }
+        ]
+      }
+    },
+    "c3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lapis_block"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c1"
+    ],
+    [
+      "c2"
+    ],
+    [
+      "c3"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

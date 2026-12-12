@@ -1,0 +1,48 @@
+{
+  "parent": "mojpack:gornictwo/przy_dnie",
+  "display": {
+    "icon": {
+      "id": "minecraft:beacon"
+    },
+    "title": "Szybki gornik",
+    "description": "Miej efekt pospiechu II pod ziemia",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "minecraft:haste": {
+            "amplifier": {
+              "min": 1
+            }
+          }
+        },
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "position": {
+                "y": {
+                  "max": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

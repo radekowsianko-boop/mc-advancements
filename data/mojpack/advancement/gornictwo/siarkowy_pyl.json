@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/zapach_siarki",
+  "display": {
+    "icon": {
+      "id": "minecraft:sulfur"
+    },
+    "title": "Siarkowy pyl",
+    "description": "Zdobadz siarke",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:sulfur"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

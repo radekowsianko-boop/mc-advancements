@@ -1,0 +1,33 @@
+{
+  "parent": "mojpack:gornictwo/czarne_zloto",
+  "display": {
+    "icon": {
+      "id": "minecraft:stone"
+    },
+    "title": "Gladki start",
+    "description": "Zdobadz gladki kamien (stone)",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:stone"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

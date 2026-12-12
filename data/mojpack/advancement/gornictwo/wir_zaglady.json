@@ -1,0 +1,32 @@
+{
+  "parent": "mojpack:gornictwo/winda_wodna",
+  "display": {
+    "icon": {
+      "id": "minecraft:magma_block"
+    },
+    "title": "Wir zaglady",
+    "description": "Wejdz do kolumny babelkow ciagnacej w dol",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:enter_block",
+      "conditions": {
+        "blocks": "minecraft:bubble_column",
+        "state": {
+          "drag": "true"
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "parent": "mojpack:gornictwo/czerwony_pyl",
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": "Szmaragd z gor",
+    "description": "Znajdz szmaragd, bedac w gorskim biomie",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "c": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:emerald"
+          }
+        ],
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": [
+                "minecraft:windswept_hills",
+                "minecraft:windswept_forest",
+                "minecraft:windswept_gravelly_hills",
+                "minecraft:stony_peaks",
+                "minecraft:jagged_peaks",
+                "minecraft:frozen_peaks",
+                "minecraft:snowy_slopes",
+                "minecraft:grove"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "c"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}
