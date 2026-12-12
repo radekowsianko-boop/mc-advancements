@@ -1,0 +1,26 @@
+{
+  "parent": "mojpack:kolekcjoner",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_apple"
+    },
+    "title": "Smakosz",
+    "description": "Zjedz zlote jablko",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "eat_golden_apple": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:golden_apple"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 25
+  }
+}

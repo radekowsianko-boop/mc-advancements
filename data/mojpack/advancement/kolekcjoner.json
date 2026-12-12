@@ -1,0 +1,28 @@
+{
+  "parent": "mojpack:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond"
+    },
+    "title": "Kolekcjoner",
+    "description": "Zdobadz swoj pierwszy diament",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "get_diamond": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:diamond"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 10
+  }
+}
